@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a101d">
+  <title>PELTIÉR / LAB</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/target-step.js"></script>
+  <script defer src="/home.js"></script>
+</head>
+<body>
+  <div class="shell home-shell">
+    <header class="topbar">
+      <div class="brand"><div class="mark" aria-hidden="true">✳</div><div><div class="brand-name">PELTIÉR<span class="brand-light">/ LAB</span></div><div class="sub-brand">Термоэлектрический холодильник</div></div></div>
+      <a class="nav-link" href="/admin">Админ-панель</a>
+    </header>
+    <main class="home-main">
+      <article class="card home-card">
+        <h1>Температура в холодильнике</h1>
+        <div class="home-temperature"><span id="airValue">—</span><span class="unit">°C</span></div>
+      </article>
+      <article class="card home-card home-target">
+        <h2>Желаемая температура</h2>
+        <div class="home-setpoint">
+          <button id="targetMinus" class="square-btn" type="button" aria-label="Уменьшить температуру" disabled>−</button>
+          <div class="home-temperature"><span id="targetValue">—</span><span class="unit">°C</span></div>
+          <button id="targetPlus" class="square-btn" type="button" aria-label="Увеличить температуру" disabled>+</button>
+        </div>
+        <form id="targetForm" class="home-direct" hidden>
+          <label for="targetInput">Введите температуру, °C</label>
+          <div class="target-controls"><div class="target-input-wrap"><input id="targetInput" type="number" min="0" max="40" step="0.1" inputmode="decimal" required aria-label="Желаемая температура"></div><button class="home-apply" type="submit">Применить</button></div>
+        </form>
+        <button id="editTarget" class="text-action home-edit" type="button" disabled>Ввести вручную</button>
+      </article>
+      <article class="card chart-card"><div class="card-header"><div><p class="eyebrow">ТЕЛЕМЕТРИЯ</p><h2>История температур</h2></div><div class="legend"><span><i class="circle-legend air"></i>AIR</span><span><i class="circle-legend target"></i>TARGET</span></div></div><div class="chart-container"><canvas id="temperatureChart" aria-label="График температур" role="img"></canvas></div><p class="chart-foot">График хранится только в браузере и начинается заново при обновлении страницы.</p></article>
+      <p id="connection" class="home-connection" role="status" aria-live="polite">Соединение…</p>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

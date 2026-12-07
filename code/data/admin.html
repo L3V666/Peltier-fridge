@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a101d">
+  <title>PELTIÉR / Администрирование</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/target-step.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="mark"><span>✳</span></div><div><div class="brand-name">PELTIÉR<span class="brand-light">/ LAB</span></div><div class="sub-brand">Термоэлектрический холодильник</div></div></div>
+      <div class="header-links"><a class="nav-link" href="/">← Главная</a><div class="connection"><span id="connDot" class="dot"></span><span id="connection">Соединение…</span></div></div>
+    </header>
+    <main>
+      <section class="heading"><div><p class="eyebrow">CONTROL STATION · ESP32</p><h1>Панель администратора</h1><p class="muted">Температура, режим охлаждения и управление Пельтье в реальном времени.</p></div><div class="header-side"><span class="tiny-label">СОСТОЯНИЕ СИСТЕМЫ</span><strong id="systemState" class="state-pill">Загрузка</strong></div></section>
+      <section class="metrics" aria-label="Температуры и мощность">
+        <article class="metric card"><div class="metric-top"><span>ВНУТРИ КАМЕРЫ</span><span class="metric-symbol blue">◉</span></div><div class="metric-number"><span id="airValue">—</span><span class="unit">°C</span></div><div class="metric-note">AIR · DS18B20</div></article>
+        <article class="metric card"><div class="metric-top"><span>ХОЛОДНАЯ СТОРОНА</span><span class="metric-symbol mint">❄</span></div><div class="metric-number"><span id="coldValue">—</span><span class="unit">°C</span></div><div class="metric-note">COLD · DS18B20</div></article>
+        <article class="metric card target-metric"><div class="metric-top"><span>ЦЕЛЕВАЯ ТЕМПЕРАТУРА</span><span class="metric-symbol purple">◎</span></div><div class="metric-number"><span id="targetValue">—</span><span class="unit">°C</span></div><div class="metric-note">TARGET · кнопки или сайт</div></article>
+        <article class="metric card"><div class="metric-top"><span>ТЕКУЩАЯ МОЩНОСТЬ</span><span class="metric-symbol gold">ϟ</span></div><div class="metric-number"><span id="pwmValue">0</span><span class="unit">%</span></div><div class="metric-bar"><i id="pwmBar"></i></div></article>
+      </section>
+      <article class="card chart-card admin-chart">
+        <div class="card-header"><div><p class="eyebrow">ТЕЛЕМЕТРИЯ</p><h2>История температур</h2></div><div class="legend"><span><i class="circle-legend air"></i>AIR</span><span><i class="circle-legend cold"></i>COLD</span><span><i class="circle-legend target"></i>TARGET</span></div></div>
+        <div class="chart-container"><canvas id="temperatureChart" aria-label="График AIR, COLD и TARGET" role="img"></canvas></div>
+        <p class="chart-foot">График хранится только в браузере и начинается заново при обновлении страницы.</p>
+      </article>
+      <section class="admin-columns">
+        <div class="admin-controls">
+          <article class="card control-card"><div class="card-header"><div><p class="eyebrow">УПРАВЛЕНИЕ</p><h2>Охлаждение</h2></div><div id="modeBadge" class="mode-tag">PI</div></div>
+            <label class="control-label" for="targetInput">Заданная температура</label>
+            <div class="target-controls"><button id="targetMinus" class="square-btn" type="button" aria-label="Уменьшить TARGET">−</button><div class="target-input-wrap"><input id="targetInput" type="number" min="0" max="40" step="0.1" inputmode="decimal" aria-label="TARGET в градусах Цельсия"><span>°C</span></div><button id="targetPlus" class="square-btn" type="button" aria-label="Увеличить TARGET">+</button></div><button id="saveTarget" class="text-action" type="button">Применить TARGET</button>
+            <div class="separator"></div>
+            <div class="control-label">Режим работы</div><div class="mode-switch"><button type="button" id="piMode" class="selected">ПИ-регулятор</button><button type="button" id="manualMode">Ручной PWM</button></div>
+            <div id="manualBlock" class="manual-settings" hidden><div class="manual-title"><span>Заполнение ШИМ</span><strong id="manualValue">25%</strong></div><input id="manualSlider" type="range" min="0" max="100" value="25" step="1"><button id="saveManual" class="text-action" type="button">Применить PWM</button><div class="mini muted">Изменение мощности применяется плавно — до +5% за измерение.</div></div>
+            <p class="tiny-note">Автоматический запуск после корректного измерения. При блокировке повторный запуск — только физическими кнопками после устранения причины.</p>
+          </article>
+          <article class="card info-card"><div class="card-header"><h2>Устройство</h2></div><div class="info-row"><span>Контроллер</span><strong>ESP32 DevKit</strong></div><div class="info-row"><span>Регулирование</span><strong>PI / Manual</strong></div><div class="info-row"><span>Силовой ключ</span><strong>ZX-517</strong></div><div class="info-row"><span>ШИМ</span><strong>1 кГц</strong></div><div class="info-row"><span>Время работы</span><strong id="uptime">—</strong></div></article>
+        </div>
+      </section>
+    </main>
+    <footer><span>PELTIÉR / LAB · локальная веб-панель</span><span id="lastSeen">Ожидание данных</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
